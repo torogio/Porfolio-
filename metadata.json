@@ -1,0 +1,6 @@
+{
+  "name": "Tobías Ambrogio — Diseño de Indumentaria",
+  "description": "Portfolio editorial de Tobías Ambrogio, diseñador de indumentaria en Buenos Aires. Colecciones, experimentación textil, moldería e instalaciones.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

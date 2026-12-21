@@ -1,0 +1,461 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-gallery: #FAF7F0;
+  --color-studio: #F2EDE2;
+  --color-ink: #141413;
+  --color-graphite: #57534C;
+  --color-hairline: #E0D9CC;
+}
+
+@layer base {
+  html {
+    background-color: #FAF7F0;
+    color: #141413;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #FAF7F0;
+    color: #141413;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #F4B41A;
+    color: #141413;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #244CE6;
+    outline-offset: 3px;
+  }
+
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Rolling text animation for header navigation links */
+.roll-link {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.roll-link-inner {
+  display: inline-block;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.roll-link-clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  display: inline-block;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.group:hover .roll-link-inner,
+.group:focus-visible .roll-link-inner,
+.roll-link:hover .roll-link-inner,
+.roll-link:focus-visible .roll-link-inner {
+  transform: translateY(-100%);
+}
+
+.group:hover .roll-link-clone,
+.group:focus-visible .roll-link-clone,
+.roll-link:hover .roll-link-clone,
+.roll-link:focus-visible .roll-link-clone {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll-link-inner,
+  .roll-link-clone {
+    transition: none;
+  }
+
+  .group:hover .roll-link-inner,
+  .group:focus-visible .roll-link-inner,
+  .group:hover .roll-link-clone,
+  .group:focus-visible .roll-link-clone,
+  .roll-link:hover .roll-link-inner,
+  .roll-link:focus-visible .roll-link-inner,
+  .roll-link:hover .roll-link-clone,
+  .roll-link:focus-visible .roll-link-clone {
+    transform: none;
+  }
+
+  .mov-ambient-wave,
+  .mov-ambient-spin,
+  .mov-ambient-spin-reverse,
+  .mov-ambient-lobe,
+  .mov-ambient-strata,
+  .mov-ambient-ridge,
+  .kimono-float-garment,
+  .kimono-float-shadow,
+  .kimono-float-horizon,
+  .kimono-unfold-body,
+  .kimono-unfold-wing-left,
+  .kimono-unfold-wing-right,
+  .kimono-unfold-crease,
+  .kimono-unfold-floor-shadow,
+  .kimono-unfold-ext-badge,
+  .kimono-unfold-int-badge,
+  .kimono-textile-breathe,
+  .espada-object-float {
+    animation: none !important;
+  }
+}
+
+/* Continuous compositor-only animations for MOVIMIENTO graphic motifs */
+@keyframes movWaveFloat {
+  0%, 100% { transform: translate3d(0, -26px, 0) rotate(0deg); }
+  50% { transform: translate3d(-14px, 30px, 0) rotate(2.5deg); }
+}
+
+@keyframes movPinwheelSpin {
+  0% { transform: translate3d(0, -14px, 0) rotate(0deg) scale(0.96); }
+  50% { transform: translate3d(0, 20px, 0) rotate(180deg) scale(1.05); }
+  100% { transform: translate3d(0, -14px, 0) rotate(360deg) scale(0.96); }
+}
+
+@keyframes movPinwheelSpinReverse {
+  0% { transform: translate3d(0, 18px, 0) rotate(0deg); }
+  50% { transform: translate3d(18px, -24px, 0) rotate(-180deg); }
+  100% { transform: translate3d(0, 18px, 0) rotate(-360deg); }
+}
+
+@keyframes movCobaltDrift {
+  0%, 100% { transform: translate3d(-10px, 20px, 0) rotate(-4deg); }
+  50% { transform: translate3d(18px, -32px, 0) rotate(5deg); }
+}
+
+@keyframes movStrataSway {
+  0%, 100% { transform: translate3d(-22px, 0, 0) scaleX(0.97); }
+  50% { transform: translate3d(24px, 16px, 0) scaleX(1.04); }
+}
+
+@keyframes movRidgeFloat {
+  0%, 100% { transform: translate3d(14px, -18px, 0) rotate(3deg); }
+  50% { transform: translate3d(-18px, 22px, 0) rotate(-3deg); }
+}
+
+.mov-ambient-wave {
+  animation: movWaveFloat 24s ease-in-out infinite;
+}
+
+.mov-ambient-spin {
+  animation: movPinwheelSpin 40s linear infinite;
+}
+
+.mov-ambient-spin-reverse {
+  animation: movPinwheelSpinReverse 52s linear infinite;
+}
+
+.mov-ambient-lobe {
+  animation: movCobaltDrift 21s ease-in-out infinite;
+}
+
+.mov-ambient-strata {
+  animation: movStrataSway 19s ease-in-out infinite;
+}
+
+.mov-ambient-ridge {
+  animation: movRidgeFloat 26s ease-in-out infinite;
+}
+
+/* Continuous compositor-only levitation & prairie breeze animation for KIMONO */
+@keyframes kimonoLevitate {
+  0%, 100% {
+    transform: translate3d(0, 6px, 0) rotate(-1.35deg) scale(1);
+  }
+  28% {
+    transform: translate3d(5px, -16px, 0) rotate(0.9deg) scale(1.012);
+  }
+  52% {
+    transform: translate3d(2px, -22px, 0) rotate(1.65deg) scale(1.018);
+  }
+  78% {
+    transform: translate3d(-5px, -7px, 0) rotate(-0.6deg) scale(1.006);
+  }
+}
+
+@keyframes kimonoShadowBreath {
+  0%, 100% {
+    transform: translate3d(-50%, 0, 0) scaleX(1.06) scaleY(1);
+    opacity: 0.42;
+  }
+  52% {
+    transform: translate3d(-48%, 0, 0) scaleX(0.78) scaleY(0.76);
+    opacity: 0.2;
+  }
+}
+
+@keyframes kimonoHorizonBreath {
+  0%, 100% {
+    transform: scale(1.01);
+  }
+  50% {
+    transform: scale(1.032);
+  }
+}
+
+.kimono-float-garment {
+  transform-origin: 51% 16%;
+  animation: kimonoLevitate 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.kimono-float-shadow {
+  animation: kimonoShadowBreath 7.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.kimono-float-horizon {
+  animation: kimonoHorizonBreath 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* =========================================================================
+   Real Textile 3D Unfolding Choreography (Exterior <-> Interior Kimono)
+   12s continuous GPU-composited cycle:
+   - 0%..12%   : Folded vertical cloth (Exterior)
+   - 12%..42%  : Unfolds flat wide open revealing real Exterior sky/olive cloth
+   - 42%..56%  : Gently billows & turns 180deg in 3D to reveal real Interior cloth
+   - 56%..86%  : Unfolds flat wide open revealing real Interior crimson tapestry
+   - 86%..100% : Folds gently inward & turns back to Exterior
+   ========================================================================= */
+@keyframes kimonoUnfoldBody {
+  0% {
+    transform: rotateY(0deg) rotateX(6deg) scale(0.95);
+  }
+  14% {
+    transform: rotateY(0deg) rotateX(2deg) scale(1);
+  }
+  40% {
+    transform: rotateY(0deg) rotateX(0deg) scale(1.015);
+  }
+  50% {
+    transform: rotateY(90deg) rotateX(5deg) scale(0.97);
+  }
+  60% {
+    transform: rotateY(180deg) rotateX(2deg) scale(1);
+  }
+  84% {
+    transform: rotateY(180deg) rotateX(0deg) scale(1.015);
+  }
+  94% {
+    transform: rotateY(270deg) rotateX(5deg) scale(0.96);
+  }
+  100% {
+    transform: rotateY(360deg) rotateX(6deg) scale(0.95);
+  }
+}
+
+@keyframes kimonoUnfoldWingLeft {
+  0% {
+    transform: rotateY(64deg);
+  }
+  18% {
+    transform: rotateY(4deg);
+  }
+  38% {
+    transform: rotateY(0deg);
+  }
+  49% {
+    transform: rotateY(34deg);
+  }
+  62% {
+    transform: rotateY(4deg);
+  }
+  84% {
+    transform: rotateY(0deg);
+  }
+  94% {
+    transform: rotateY(56deg);
+  }
+  100% {
+    transform: rotateY(64deg);
+  }
+}
+
+@keyframes kimonoUnfoldWingRight {
+  0% {
+    transform: rotateY(-64deg);
+  }
+  18% {
+    transform: rotateY(-4deg);
+  }
+  38% {
+    transform: rotateY(0deg);
+  }
+  49% {
+    transform: rotateY(-34deg);
+  }
+  62% {
+    transform: rotateY(-4deg);
+  }
+  84% {
+    transform: rotateY(0deg);
+  }
+  94% {
+    transform: rotateY(-56deg);
+  }
+  100% {
+    transform: rotateY(-64deg);
+  }
+}
+
+@keyframes kimonoUnfoldCrease {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  18%, 38% {
+    opacity: 0.04;
+  }
+  49% {
+    opacity: 0.42;
+  }
+  62%, 84% {
+    opacity: 0.04;
+  }
+  94% {
+    opacity: 0.62;
+  }
+}
+
+@keyframes kimonoUnfoldFloorShadow {
+  0%, 100% {
+    transform: scaleX(0.55);
+    opacity: 0.42;
+  }
+  20%, 38% {
+    transform: scaleX(1.04);
+    opacity: 0.24;
+  }
+  50% {
+    transform: scaleX(0.32);
+    opacity: 0.44;
+  }
+  64%, 84% {
+    transform: scaleX(1.04);
+    opacity: 0.26;
+  }
+  94% {
+    transform: scaleX(0.38);
+    opacity: 0.42;
+  }
+}
+
+@keyframes kimonoTextileBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.012);
+  }
+}
+
+@keyframes kimonoBadgeExterior {
+  0%, 46% {
+    opacity: 1;
+  }
+  51%, 94% {
+    opacity: 0.26;
+  }
+  98%, 100% {
+    opacity: 1;
+  }
+}
+
+@keyframes kimonoBadgeInterior {
+  0%, 46% {
+    opacity: 0.26;
+  }
+  51%, 94% {
+    opacity: 1;
+  }
+  98%, 100% {
+    opacity: 0.26;
+  }
+}
+
+.kimono-unfold-body {
+  transform-style: preserve-3d;
+  animation: kimonoUnfoldBody 12s cubic-bezier(0.38, 0.04, 0.22, 1) infinite;
+  will-change: transform;
+}
+
+.kimono-unfold-wing-left {
+  transform-origin: 100% 50%;
+  transform-style: preserve-3d;
+  animation: kimonoUnfoldWingLeft 12s cubic-bezier(0.38, 0.04, 0.22, 1) infinite;
+  will-change: transform;
+}
+
+.kimono-unfold-wing-right {
+  transform-origin: 0% 50%;
+  transform-style: preserve-3d;
+  animation: kimonoUnfoldWingRight 12s cubic-bezier(0.38, 0.04, 0.22, 1) infinite;
+  will-change: transform;
+}
+
+.kimono-unfold-crease {
+  animation: kimonoUnfoldCrease 12s cubic-bezier(0.38, 0.04, 0.22, 1) infinite;
+  will-change: opacity;
+}
+
+.kimono-unfold-floor-shadow {
+  animation: kimonoUnfoldFloorShadow 12s cubic-bezier(0.38, 0.04, 0.22, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.kimono-textile-breathe {
+  animation: kimonoTextileBreathe 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.kimono-unfold-ext-badge {
+  animation: kimonoBadgeExterior 12s ease-in-out infinite;
+}
+
+.kimono-unfold-int-badge {
+  animation: kimonoBadgeInterior 12s ease-in-out infinite;
+}
+
+/* Lightweight compositor-only resting float for SIEMPRE QUISE UNA ESPADA cutouts */
+@keyframes espadaObjectFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.espada-object-float {
+  animation-name: espadaObjectFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+
+
