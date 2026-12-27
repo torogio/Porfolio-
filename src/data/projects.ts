@@ -170,6 +170,8 @@ export const DESIGNER_PROFILE = {
   phone: '+54 9 11 2742-2259',
   tagline: 'BUENOS AIRES, AR / INDUMENTARIA, FOTOGRAFÍA, GRÁFICA & OBJETOS',
   email: 'tobiasambrogio70@gmail.com',
+  cvPath: '/assets/cv/CV_Tobias_Ambrogio.pdf',
+  cvFileName: 'CV_Tobias_Ambrogio.pdf',
   portraitImage: '/src/assets/images/tobias_portrait_clean_1796948911841.jpg',
   portraitAlt: 'Retrato editorial a color de Tobías Ambrogio en estudio de Buenos Aires',
   disciplines: [
